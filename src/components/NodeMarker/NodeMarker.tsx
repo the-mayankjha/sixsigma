@@ -13,22 +13,28 @@ interface NodeMarkerProps {
 export const NodeMarker: React.FC<NodeMarkerProps> = ({ node, isSelected, onSelect }) => {
   const isAlive = node.state === 'alive';
   const isQuiet = node.state === 'quiet';
-  const isDead = node.state === 'dead';
-
   const stateClass = isAlive ? 'node-alive' : isQuiet ? 'node-quiet' : 'node-dead';
+
+  const voicePercent = Math.round(node.lastVoiceConfidence * 100);
 
   const customIcon = L.divIcon({
     className: 'custom-node-icon-wrapper',
     html: `
-      <div class="tactical-node-marker ${stateClass} ${isSelected ? 'is-selected' : ''}">
-        <div class="node-marker-outer-ring"></div>
-        <div class="node-marker-core"></div>
-        <div class="node-marker-label mono">${node.nodeId}</div>
+      <div class="node-hud-wrapper ${stateClass} ${isSelected ? 'is-selected' : ''}">
+        <div class="node-rings-container">
+          <div class="node-pulse-ring"></div>
+          <div class="node-middle-ring"></div>
+          <div class="node-core-dot"></div>
+        </div>
+        <div class="node-hud-pill">
+          <span class="node-hud-id mono">${node.nodeId}</span>
+          <span class="node-hud-voice mono">${voicePercent}% voice</span>
+        </div>
       </div>
     `,
-    iconSize: [32, 32],
-    iconAnchor: [16, 16],
-    popupAnchor: [0, -18],
+    iconSize: [80, 60],
+    iconAnchor: [40, 16],
+    popupAnchor: [0, -24],
   });
 
   return (
@@ -64,7 +70,7 @@ export const NodeMarker: React.FC<NodeMarkerProps> = ({ node, isSelected, onSele
             </div>
             <div className="popup-row">
               <span>VOICE CONF</span>
-              <strong>{Math.round(node.lastVoiceConfidence * 100)}%</strong>
+              <strong>{voicePercent}%</strong>
             </div>
           </div>
         </div>

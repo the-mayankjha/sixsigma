@@ -1,6 +1,7 @@
-import { useCallback } from 'react';
+import { useCallback, useEffect } from 'react';
 import { useTheme } from './hooks/useTheme';
 import { useDataStream } from './hooks/useDataStream';
+import { Sidebar } from './components/Sidebar/Sidebar';
 import { Header } from './components/Header/Header';
 import { MapView } from './components/MapView/MapView';
 import { NodePanel } from './components/NodePanel/NodePanel';
@@ -21,6 +22,13 @@ export default function App() {
     replayToTime,
   } = useDataStream();
 
+  // Select NODE-A1 by default on first load if available
+  useEffect(() => {
+    if (!state.selectedNodeId && Object.keys(state.nodes).length > 0) {
+      selectNode('NODE-A1');
+    }
+  }, [state.nodes, state.selectedNodeId, selectNode]);
+
   const selectedNode = state.selectedNodeId
     ? state.nodes[state.selectedNodeId] ?? null
     : null;
@@ -33,52 +41,68 @@ export default function App() {
     selectNode(null);
   }, [selectNode]);
 
+  const handleToggleNode = useCallback((nodeId: string) => {
+    const states = simulationControls.getNodeStates();
+    if (states[nodeId] === 'dead') {
+      simulationControls.reviveNode(nodeId);
+    } else {
+      simulationControls.killNode(nodeId);
+    }
+  }, []);
+
   return (
-    <div className="app-layout">
-      <Header
-        nodes={state.nodes}
-        lastPacketTime={state.lastPacketTime}
-        playbackMode={state.playbackMode}
-        theme={theme}
-        onToggleTheme={toggleTheme}
-      />
+    <div className="app-shell">
+      {/* 1. Left Sidebar Navigation */}
+      <Sidebar />
 
-      <div className="app-main">
-        <div className={`app-map-area ${state.selectedNodeId ? 'panel-open' : ''}`}>
-          <MapView
-            nodes={state.nodes}
-            activeDetections={state.activeDetections}
-            survivorEstimate={state.survivorEstimate}
-            selectedNodeId={state.selectedNodeId}
-            onSelectNode={selectNode}
-            theme={theme}
-          />
+      {/* 2. Center Content Area (Header + Map + Bottom Cards) */}
+      <main className="app-center-workspace">
+        <Header theme={theme} onToggleTheme={toggleTheme} />
+
+        <div className="center-body-grid">
+          {/* Map Viewport */}
+          <div className="center-map-section">
+            <MapView
+              nodes={state.nodes}
+              activeDetections={state.activeDetections}
+              survivorEstimate={state.survivorEstimate}
+              selectedNodeId={state.selectedNodeId}
+              onSelectNode={selectNode}
+              theme={theme}
+            />
+          </div>
+
+          {/* Bottom HUD Cards */}
+          <div className="center-bottom-cards">
+            <div className="bottom-card-item recent-detections-col">
+              <RecentDetections
+                detections={state.detectionLog}
+                onSelectDetection={handleSelectDetection}
+              />
+            </div>
+
+            <div className="bottom-card-item timeline-demo-col">
+              <Timeline
+                playbackMode={state.playbackMode}
+                onSetMode={setPlaybackMode}
+                buffer={getReplayBuffer()}
+                onScrub={replayToTime}
+              />
+              <DemoControls controls={simulationControls} />
+            </div>
+          </div>
         </div>
+      </main>
 
+      {/* 3. Right Node Detail Panel */}
+      {selectedNode && (
         <NodePanel
           node={selectedNode}
           onClose={handleClosePanel}
+          nodeStates={simulationControls.getNodeStates()}
+          onToggleNode={handleToggleNode}
         />
-      </div>
-
-      <div className="app-bottom-bar">
-        <div className="bottom-bar-left">
-          <RecentDetections
-            detections={state.detectionLog}
-            onSelectDetection={handleSelectDetection}
-          />
-        </div>
-
-        <div className="bottom-bar-right">
-          <Timeline
-            playbackMode={state.playbackMode}
-            onSetMode={setPlaybackMode}
-            buffer={getReplayBuffer()}
-            onScrub={replayToTime}
-          />
-          <DemoControls controls={simulationControls} />
-        </div>
-      </div>
+      )}
     </div>
   );
 }

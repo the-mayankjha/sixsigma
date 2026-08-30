@@ -1,66 +1,57 @@
-.energy360-container {
+.energy360-wrapper {
+  width: 96px;
+  height: 96px;
   display: flex;
-  justify-content: center;
   align-items: center;
-  width: 100%;
-  padding: 16px;
+  justify-content: center;
 }
 
-.energy360-svg {
+.energy360-dial-svg {
   width: 100%;
-  max-width: 240px;
-  height: auto;
-  display: block;
+  height: 100%;
 }
 
-.e360-guide-outer {
+.dial-outer-circle {
   fill: none;
-  stroke: var(--border-color);
+  stroke: rgba(255, 255, 255, 0.12);
   stroke-width: 1px;
 }
 
-.e360-guide-inner {
-  fill: none;
-  stroke: var(--border-subtle);
+.dial-inner-circle {
+  fill: rgba(0, 0, 0, 0.3);
+  stroke: rgba(255, 255, 255, 0.08);
   stroke-width: 1px;
-  stroke-dasharray: 2 4;
 }
 
-.e360-label {
+.dial-cardinal {
   fill: var(--text-muted);
-  font-size: 10px;
-  font-weight: 500;
-  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 7.5px;
+  font-weight: 700;
 }
 
-.e360-tick {
-  stroke: var(--text-muted);
-  stroke-width: 1px;
-}
-
-.e360-bar {
-  stroke-width: 2px;
+.dial-energy-bar {
+  stroke-width: 1.5px;
   stroke-linecap: round;
 }
 
-.e360-bar.idle {
-  stroke: var(--text-muted);
-  opacity: 0.5;
+.dial-energy-bar.normal {
+  stroke: rgba(255, 255, 255, 0.18);
 }
 
-.e360-bar.active {
-  stroke: var(--color-survivor);
+.dial-energy-bar.high {
+  stroke: #ef4444;
+  box-shadow: 0 0 6px rgba(239, 68, 68, 0.8);
 }
 
-.e360-needle-line {
-  stroke: var(--color-survivor);
-  stroke-width: 2px;
+.dial-needle-shaft {
+  stroke: #ef4444;
+  stroke-width: 1.5px;
 }
 
-.e360-needle-head {
-  fill: var(--color-survivor);
+.dial-needle-arrow {
+  fill: #ef4444;
 }
 
-.e360-center-dot {
-  fill: var(--text-muted);
+.dial-center-dot {
+  fill: #ffffff;
 }

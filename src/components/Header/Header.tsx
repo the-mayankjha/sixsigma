@@ -1,80 +1,32 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import './Header.css';
-import { NodeInfo } from '../../types/packets';
 
 interface HeaderProps {
-  nodes: Record<string, NodeInfo>;
-  lastPacketTime: number | null;
-  playbackMode: 'live' | 'replay';
   theme: 'dark' | 'light';
   onToggleTheme: () => void;
 }
 
-export const Header: React.FC<HeaderProps> = ({
-  nodes,
-  lastPacketTime,
-  playbackMode,
-  theme,
-  onToggleTheme
-}) => {
-  const [timeSinceLastPacket, setTimeSinceLastPacket] = useState<number | null>(null);
-
-  useEffect(() => {
-    if (lastPacketTime === null) {
-      setTimeSinceLastPacket(null);
-      return;
-    }
-
-    const updateTimer = () => {
-      setTimeSinceLastPacket((Date.now() - lastPacketTime) / 1000);
-    };
-
-    updateTimer();
-    const interval = setInterval(updateTimer, 500);
-    return () => clearInterval(interval);
-  }, [lastPacketTime]);
-
-  const nodeValues = Object.values(nodes);
-  const totalNodes = nodeValues.length;
-  const onlineNodes = nodeValues.filter(n => n.state === 'alive' || n.state === 'quiet').length;
-
-  const isSystemNominal = totalNodes > 0 && onlineNodes >= totalNodes;
-
+export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
   return (
-    <header className="header-container">
-      <div className="header-left">
-        <div className="header-logo-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="2" y="2" width="20" height="20" rx="3" stroke="#ef4444" strokeWidth="1.5" />
-            <circle cx="12" cy="12" r="5" stroke="#ef4444" strokeWidth="1.5" />
-            <circle cx="12" cy="12" r="1.5" fill="#ef4444" />
-            <line x1="12" y1="3" x2="12" y2="7" stroke="#ef4444" strokeWidth="1.5" />
-            <line x1="12" y1="17" x2="12" y2="21" stroke="#ef4444" strokeWidth="1.5" />
-            <line x1="3" y1="12" x2="7" y2="12" stroke="#ef4444" strokeWidth="1.5" />
-            <line x1="17" y1="12" x2="21" y2="12" stroke="#ef4444" strokeWidth="1.5" />
-          </svg>
-        </div>
-        <div className="header-titles">
-          <h1 className="app-title">SURVIVOR DETECTION</h1>
-          <span className="app-subtitle mono">BASE STATION / ACOUSTIC LOCALIZATION</span>
-        </div>
+    <header className="main-header">
+      <div className="header-title-group">
+        <h1 className="header-page-title">LIVE OVERVIEW</h1>
+        <p className="header-page-subtitle">Real-time survivor detection and localization</p>
       </div>
 
-      <div className="header-right">
-        <div className="header-status-pill mono">
-          <span className={`status-dot-pulse ${isSystemNominal ? 'dot-green' : 'dot-amber'}`} />
-          <span className="status-label">
-            {isSystemNominal ? 'SYSTEM NOMINAL' : `${onlineNodes}/${totalNodes} NODES ONLINE`}
-          </span>
+      <div className="header-actions">
+        <div className="header-status-badge mono">
+          <span className="badge-pulse-dot"></span>
+          <span>SYSTEM NOMINAL</span>
         </div>
 
-        <div className={`mode-badge mono ${playbackMode === 'live' ? 'badge-live' : 'badge-replay'}`}>
-          {playbackMode === 'live' ? 'LIVE' : 'REPLAY'}
+        <div className="header-live-pill mono">
+          LIVE
         </div>
 
         <button 
-          className="theme-toggle-btn" 
-          onClick={onToggleTheme} 
+          className="header-icon-btn" 
+          onClick={onToggleTheme}
           title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`}
         >
           {theme === 'dark' ? (
@@ -95,6 +47,18 @@ export const Header: React.FC<HeaderProps> = ({
             </svg>
           )}
         </button>
+
+        <button className="header-icon-btn notification-btn" title="Alerts">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span className="notif-badge">3</span>
+        </button>
+
+        <div className="header-user-avatar mono">
+          AD
+        </div>
       </div>
     </header>
   );

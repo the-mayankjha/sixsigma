@@ -1,49 +1,42 @@
-.signal-graph-container {
+.signal-graph-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sg-chart-area {
   position: relative;
   width: 100%;
-  height: 80px;
-  background-color: var(--panel-bg);
-  display: flex;
+  height: 75px;
 }
 
-.signal-graph-svg {
-  flex-grow: 1;
+.sg-svg {
+  width: 100%;
   height: 100%;
-  border-bottom: 1px solid var(--border-color);
-  border-left: 1px solid var(--border-color);
 }
 
-.sg-grid-line {
-  stroke: var(--border-subtle);
+.sg-grid {
+  stroke: rgba(255, 255, 255, 0.05);
   stroke-width: 1px;
 }
 
-.sg-line {
-  fill: none;
-  stroke: var(--color-survivor);
-  stroke-width: 2px;
-  opacity: 0.7;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-}
-
-.sg-area-fill {
-  fill: var(--color-survivor);
-  opacity: 0.15;
-}
-
-.sg-y-axis {
+.sg-y-labels {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding-left: 4px;
-  font-size: 9px;
-  color: var(--text-muted);
-  font-family: 'Inter', system-ui, sans-serif;
-  height: 100%;
-  padding-bottom: 2px;
+  font-size: 8px;
+  color: var(--text-dim);
+  pointer-events: none;
 }
 
-.sg-y-axis span {
-  line-height: 1;
+.sg-x-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 8px;
+  color: var(--text-dim);
+  padding: 0 4px;
 }

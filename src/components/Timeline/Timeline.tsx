@@ -18,7 +18,7 @@ export const Timeline: React.FC<TimelineProps> = ({
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentScrub, setCurrentScrub] = useState<number>(0);
 
-  const startTime = buffer.length > 0 ? buffer[0].timestamp : Date.now() - 3 * 60 * 1000;
+  const startTime = buffer.length > 0 ? buffer[0].timestamp : Date.now() - 60 * 1000;
   const endTime = buffer.length > 0 ? buffer[buffer.length - 1].timestamp : Date.now();
   
   useEffect(() => {
@@ -35,10 +35,6 @@ export const Timeline: React.FC<TimelineProps> = ({
     onScrub(val);
   };
 
-  const handleLiveClick = () => {
-    onSetMode('live');
-  };
-
   const togglePlay = () => {
     setIsPlaying(!isPlaying);
     if (!isPlaying) {
@@ -49,22 +45,20 @@ export const Timeline: React.FC<TimelineProps> = ({
   const totalRange = Math.max(1, endTime - startTime);
   const progressPercent = Math.min(100, Math.max(0, ((currentScrub - startTime) / totalRange) * 100));
 
-  // Compute offset display (e.g. - 01:24)
-  const diffSec = Math.max(0, Math.floor((endTime - currentScrub) / 1000));
-  const diffMinutes = Math.floor(diffSec / 60);
-  const diffRemainderSec = diffSec % 60;
-  const offsetLabel = diffSec === 0 ? 'LIVE' : `- ${String(diffMinutes).padStart(2, '0')}:${String(diffRemainderSec).padStart(2, '0')}`;
+  const formatClock = (ts: number) => {
+    const d = new Date(ts);
+    return d.toTimeString().split(' ')[0];
+  };
 
   return (
-    <div className="timeline-card">
-      <div className="tl-card-header">
-        <span className="tl-header-title mono">TIMELINE REPLAY</span>
-        <div className="tl-header-status-bar" />
+    <div className="timeline-section">
+      <div className="tl-header">
+        <span className="tl-title mono">TIMELINE REPLAY</span>
       </div>
 
       <div className="tl-controls-row">
         <button 
-          className="tl-action-btn tl-play-btn" 
+          className={`tl-play-square ${isPlaying ? 'playing' : ''}`} 
           onClick={togglePlay}
           title={isPlaying ? 'Pause' : 'Play'}
         >
@@ -75,36 +69,41 @@ export const Timeline: React.FC<TimelineProps> = ({
             </svg>
           ) : (
             <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
-              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              <polygon points="6 4 20 12 6 20"></polygon>
             </svg>
           )}
         </button>
 
-        <div className="tl-track-container">
+        <span className="tl-time-bound mono">{formatClock(startTime)}</span>
+
+        <div className="tl-slider-track-wrap">
           <input 
             type="range"
             min={startTime}
             max={endTime}
             value={currentScrub}
             onChange={handleScrubChange}
-            className="tl-slider-input"
+            className="tl-scrubber-input"
             style={{
-              background: `linear-switch, linear-gradient(to right, #ef4444 0%, #ef4444 ${progressPercent}%, #282d38 ${progressPercent}%, #282d38 100%)`
+              background: `linear-gradient(to right, #10b981 0%, #10b981 ${progressPercent}%, #1e2638 ${progressPercent}%, #1e2638 100%)`
             }}
           />
         </div>
 
-        <span className="tl-offset-readout mono">{offsetLabel}</span>
+        <span className="tl-time-bound mono">{formatClock(endTime)}</span>
 
         <button 
-          className={`tl-return-live-btn mono ${playbackMode === 'live' ? 'is-active-live' : ''}`}
-          onClick={handleLiveClick}
+          className={`tl-live-pill mono ${playbackMode === 'live' ? 'is-live' : 'is-replay'}`}
+          onClick={() => onSetMode('live')}
+          title="Return to real-time stream"
         >
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-            <polyline points="1 4 1 10 7 10"></polyline>
-            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+          LIVE
+        </button>
+
+        <button className="tl-expand-btn" title="Expand Timeline">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+            <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
           </svg>
-          <span>RETURN LIVE</span>
         </button>
       </div>
     </div>

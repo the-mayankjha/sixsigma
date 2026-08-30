@@ -7,38 +7,29 @@ interface Energy360Props {
 }
 
 export const Energy360: React.FC<Energy360Props> = ({ energy360, bearing }) => {
-  const center = 120;
-  const innerRadius = 35;
-  const maxRadiusExtension = 60;
+  const center = 48;
+  const outerR = 40;
+  const innerR = 18;
 
   return (
-    <div className="energy360-container">
-      <svg className="energy360-svg" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
-        {/* Guides */}
-        <circle cx={center} cy={center} r={100} className="e360-guide-outer" />
-        <circle cx={center} cy={center} r={75} className="e360-guide-inner" />
-        <circle cx={center} cy={center} r={55} className="e360-guide-inner" />
-        <circle cx={center} cy={center} r={innerRadius} className="e360-guide-inner" />
-        
-        {/* Cardinal labels */}
-        <text x={center} y={15} className="e360-label" textAnchor="middle" dominantBaseline="middle">N</text>
-        <text x={225} y={center} className="e360-label" textAnchor="middle" dominantBaseline="middle">E</text>
-        <text x={center} y={225} className="e360-label" textAnchor="middle" dominantBaseline="middle">S</text>
-        <text x={15} y={center} className="e360-label" textAnchor="middle" dominantBaseline="middle">W</text>
-        
-        {/* Tick marks */}
-        <line x1={center} y1={20} x2={center} y2={25} className="e360-tick" />
-        <line x1={220} y1={center} x2={215} y2={center} className="e360-tick" />
-        <line x1={center} y1={220} x2={center} y2={215} className="e360-tick" />
-        <line x1={20} y1={center} x2={25} y2={center} className="e360-tick" />
+    <div className="energy360-wrapper">
+      <svg className="energy360-dial-svg" viewBox="0 0 96 96">
+        {/* Outer Ring */}
+        <circle cx={center} cy={center} r={outerR} className="dial-outer-circle" />
+        <circle cx={center} cy={center} r={innerR} className="dial-inner-circle" />
 
-        {/* Energy bars */}
+        {/* Cardinal Directions */}
+        <text x={center} y={8} className="dial-cardinal mono" textAnchor="middle">N</text>
+        <text x={90} y={center + 3} className="dial-cardinal mono" textAnchor="middle">E</text>
+        <text x={center} y={92} className="dial-cardinal mono" textAnchor="middle">S</text>
+        <text x={6} y={center + 3} className="dial-cardinal mono" textAnchor="middle">W</text>
+
+        {/* Energy Radial Bars */}
         {energy360.map((val, index) => {
           const angle = index * 5;
-          const length = val * maxRadiusExtension;
-          const isActive = val > 0.5;
-          const y1 = center - innerRadius;
-          const y2 = center - innerRadius - length;
+          const length = val * (outerR - innerR - 2);
+          const y1 = center - innerR;
+          const y2 = center - innerR - length;
 
           return (
             <line
@@ -47,7 +38,7 @@ export const Energy360: React.FC<Energy360Props> = ({ energy360, bearing }) => {
               y1={y1}
               x2={center}
               y2={y2}
-              className={`e360-bar ${isActive ? 'active' : 'idle'}`}
+              className={`dial-energy-bar ${val > 0.45 ? 'high' : 'normal'}`}
               transform={`rotate(${angle} ${center} ${center})`}
             />
           );
@@ -60,18 +51,18 @@ export const Energy360: React.FC<Energy360Props> = ({ energy360, bearing }) => {
               x1={center} 
               y1={center} 
               x2={center} 
-              y2={25} 
-              className="e360-needle-line" 
+              y2={12} 
+              className="dial-needle-shaft" 
             />
             <polygon 
-              points={`${center},20 ${center - 4},28 ${center + 4},28`} 
-              className="e360-needle-head" 
+              points={`${center},8 ${center - 3},15 ${center + 3},15`} 
+              className="dial-needle-arrow" 
             />
           </g>
         )}
 
-        {/* Center dot */}
-        <circle cx={center} cy={center} r={3} className="e360-center-dot" />
+        {/* Center Pivot Dot */}
+        <circle cx={center} cy={center} r={2.5} className="dial-center-dot" />
       </svg>
     </div>
   );
