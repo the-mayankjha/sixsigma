@@ -1,0 +1,322 @@
+.demo-controls-card {
+  height: 100px;
+  background: var(--bg-secondary);
+  display: flex;
+  flex-direction: column;
+  padding: 0 16px;
+  justify-content: center;
+  position: relative;
+  user-select: none;
+}
+
+.dc-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.dc-header-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: var(--text-primary);
+}
+
+.dc-header-meta {
+  font-size: 9px;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}
+
+.dc-gps-status {
+  color: #4ade80;
+  font-weight: 600;
+  animation: fadeIn 0.2s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.dc-controls-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ─── Real GPS Location Button ──────────────────────────── */
+.dc-real-loc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: var(--radius-sm);
+}
+
+.dc-real-loc-btn:hover {
+  background: rgba(56, 189, 248, 0.2);
+  border-color: #38bdf8;
+}
+
+.dc-real-loc-btn.is-locating {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+/* ─── Move Survivor Button ─────────────────────────────── */
+.dc-btn-group {
+  display: flex;
+  align-items: center;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.dc-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--text-primary);
+  background: transparent;
+}
+
+.dc-action-btn:hover {
+  background: var(--bg-elevated);
+}
+
+.dc-coords-toggle {
+  padding: 6px 7px;
+  font-size: 11px;
+  color: var(--text-muted);
+  border-left: 1px solid var(--border-color);
+  background: transparent;
+}
+
+.dc-coords-toggle:hover {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+/* ─── Noise Slider ─────────────────────────────────────── */
+.dc-noise-group {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 120px;
+}
+
+.dc-noise-label {
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.5px;
+}
+
+.dc-slider-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.dc-noise-slider {
+  width: 100%;
+  height: 5px;
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 3px;
+  outline: none;
+  cursor: pointer;
+  border: none;
+  padding: 0;
+}
+
+.dc-noise-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #f59e0b;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  border: 1.5px solid #ffffff;
+}
+
+.dc-noise-value {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-primary);
+  width: 28px;
+  text-align: right;
+}
+
+/* ─── Node Active Selector Dropdown ────────────────────── */
+.dc-dropdown-wrapper {
+  position: relative;
+}
+
+.dc-dropdown-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: 0.5px;
+}
+
+.dc-dropdown-btn:hover {
+  background: var(--bg-elevated);
+  border-color: var(--border-active);
+}
+
+.dc-dropdown-menu {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  right: 0;
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  padding: 6px;
+  min-width: 180px;
+  z-index: 2000;
+}
+
+.dc-menu-header {
+  font-size: 8.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.8px;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 4px;
+}
+
+.dc-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 10.5px;
+}
+
+.dc-menu-item:hover {
+  background: var(--bg-elevated);
+}
+
+.dc-menu-node-name {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.dc-menu-status-pill {
+  font-size: 8.5px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 2px;
+}
+
+.pill-alive {
+  color: #4ade80;
+  background: rgba(74, 222, 128, 0.15);
+}
+
+.pill-dead {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.15);
+}
+
+/* ─── Coordinates Modal ────────────────────────────────── */
+.dc-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3000;
+}
+
+.dc-modal-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  width: 320px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+}
+
+.dc-modal-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 6px;
+}
+
+.dc-modal-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.dc-modal-inputs label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+
+.dc-modal-inputs input {
+  padding: 6px 8px;
+}
+
+.dc-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.dc-modal-actions button {
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 10px;
+  font-weight: 600;
+  border: 1px solid var(--border-color);
+  background: var(--bg-tertiary);
+}
+
+.dc-modal-actions .dc-modal-apply {
+  background: #ef4444;
+  border-color: #ef4444;
+  color: #ffffff;
+}

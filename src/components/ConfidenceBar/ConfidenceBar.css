@@ -1,0 +1,78 @@
+.confidence-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.confidence-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.confidence-label {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.confidence-value {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.confidence-track {
+  position: relative;
+  width: 100%;
+  height: 16px;
+  background-color: var(--bg-tertiary);
+  border-radius: 2px;
+  overflow: visible;
+}
+
+.confidence-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.confidence-fill.low {
+  background-color: var(--color-alive); /* green */
+}
+
+.confidence-fill.medium {
+  background-color: var(--color-warning); /* amber */
+}
+
+.confidence-fill.high {
+  background-color: var(--color-survivor); /* red/survivor */
+}
+
+.confidence-threshold {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.confidence-threshold-marker {
+  width: 1px;
+  height: 16px;
+  background-color: var(--text-primary);
+  border-right: 1px dashed var(--bg-tertiary);
+}
+
+.confidence-threshold-label {
+  position: absolute;
+  top: 20px;
+  white-space: nowrap;
+  font-size: 9px;
+  color: var(--text-muted);
+  transform: translateX(-50%);
+  font-family: 'Inter', system-ui, sans-serif;
+}

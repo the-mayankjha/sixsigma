@@ -1,0 +1,142 @@
+.custom-node-icon-wrapper {
+  background: transparent;
+  border: none;
+}
+
+.tactical-node-marker {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.node-marker-outer-ring {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.node-marker-core {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  transition: all 0.2s ease;
+}
+
+.node-marker-label {
+  position: absolute;
+  top: 32px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--text-primary);
+  background: rgba(14, 16, 21, 0.88);
+  padding: 1px 4px;
+  border-radius: 2px;
+  border: 1px solid var(--border-color);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* ─── State Variants ───────────────────────────────────── */
+.node-alive .node-marker-outer-ring {
+  background: rgba(74, 222, 128, 0.2);
+  border: 1px solid rgba(74, 222, 128, 0.4);
+}
+.node-alive .node-marker-core {
+  background: #4ade80;
+}
+
+.node-quiet .node-marker-outer-ring {
+  background: rgba(251, 191, 36, 0.2);
+  border: 1px solid rgba(251, 191, 36, 0.4);
+}
+.node-quiet .node-marker-core {
+  background: #fbbf24;
+}
+
+.node-dead .node-marker-outer-ring {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+.node-dead .node-marker-core {
+  background: #ef4444;
+  opacity: 0.6;
+}
+
+.tactical-node-marker.is-selected .node-marker-outer-ring {
+  width: 34px;
+  height: 34px;
+  border-color: #ffffff;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+/* ─── Tactical Popup ───────────────────────────────────── */
+.node-popup-card {
+  padding: 10px 12px;
+  min-width: 170px;
+}
+
+.popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+}
+
+.popup-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.popup-badge {
+  font-size: 8.5px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 2px;
+}
+
+.popup-badge.node-alive {
+  color: var(--color-alive);
+  background: var(--color-alive-bg);
+}
+
+.popup-badge.node-quiet {
+  color: var(--color-warning);
+  background: var(--color-warning-bg);
+}
+
+.popup-badge.node-dead {
+  color: var(--color-dead);
+  background: var(--color-dead-bg);
+}
+
+.popup-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.popup-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+
+.popup-row strong {
+  color: var(--text-primary);
+  font-weight: 500;
+}

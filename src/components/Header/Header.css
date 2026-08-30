@@ -1,0 +1,115 @@
+.header-container {
+  height: var(--header-height);
+  min-height: var(--header-height);
+  background-color: var(--header-bg);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  z-index: 1000;
+  user-select: none;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-logo-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  border-radius: var(--radius-sm);
+}
+
+.header-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.app-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.app-subtitle {
+  font-size: 9.5px;
+  color: var(--text-muted);
+  letter-spacing: 0.6px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header-status-pill {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10.5px;
+  color: var(--text-secondary);
+  letter-spacing: 0.5px;
+}
+
+.status-dot-pulse {
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 50%;
+}
+
+.dot-green {
+  background-color: var(--color-alive);
+  box-shadow: 0 0 8px rgba(74, 222, 128, 0.6);
+}
+
+.dot-amber {
+  background-color: var(--color-warning);
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.6);
+}
+
+.mode-badge {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  padding: 3px 9px;
+  border-radius: var(--radius-sm);
+}
+
+.badge-live {
+  color: var(--badge-live-text);
+  background: var(--badge-live-bg);
+  border: 1px solid var(--badge-live-border);
+}
+
+.badge-replay {
+  color: var(--badge-replay-text);
+  background: var(--badge-replay-bg);
+  border: 1px solid var(--badge-replay-border);
+}
+
+.theme-toggle-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+}
+
+.theme-toggle-btn:hover {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border-color: var(--border-active);
+}
