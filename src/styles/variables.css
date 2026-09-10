@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════
-   CSS Custom Properties — Neutral Charcoal Tactical Theme
+   CSS Custom Properties — Neutral Charcoal & Clean Light Theme
    ═══════════════════════════════════════════════════════════ */
 
 :root {
@@ -54,6 +54,10 @@
   --card-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.6), 0 2px 6px -1px rgba(0, 0, 0, 0.5);
   --card-border: 1px solid rgba(255, 255, 255, 0.07);
 
+  --hud-overlay-bg: rgba(15, 19, 31, 0.92);
+  --hud-overlay-border: rgba(255, 255, 255, 0.12);
+  --hud-overlay-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+
   --sidebar-active-bg: linear-gradient(90deg, rgba(16, 185, 129, 0.12) 0%, rgba(16, 185, 129, 0.02) 100%);
   --sidebar-active-border: #10b981;
   --sidebar-active-text: #10b981;
@@ -63,26 +67,30 @@
 
 /* ─── Light Theme ──────────────────────────────────────── */
 [data-theme='light'] {
-  --bg-app: #f4f5f7;
+  --bg-app: #f1f3f6;
   --bg-sidebar: #ffffff;
   --bg-card: #ffffff;
   --bg-card-elevated: #f8f9fa;
   --bg-card-hover: #f1f3f5;
-  --bg-input: #f8f9fa;
+  --bg-input: #f1f3f5;
 
-  --text-primary: #111827;
-  --text-secondary: #475569;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
   --text-muted: #64748b;
   --text-dim: #94a3b8;
 
-  --border-color: #e2e8f0;
-  --border-subtle: #f1f5f9;
+  --border-color: #cbd5e1;
+  --border-subtle: #e2e8f0;
   --border-focus: #10b981;
 
-  --card-shadow: 0 4px 16px -2px rgba(0, 0, 0, 0.05);
-  --card-border: 1px solid #e2e8f0;
+  --card-shadow: 0 4px 16px -2px rgba(0, 0, 0, 0.08);
+  --card-border: 1px solid #cbd5e1;
 
-  --sidebar-active-bg: rgba(16, 185, 129, 0.08);
+  --hud-overlay-bg: rgba(255, 255, 255, 0.94);
+  --hud-overlay-border: rgba(0, 0, 0, 0.15);
+  --hud-overlay-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+
+  --sidebar-active-bg: rgba(16, 185, 129, 0.1);
   --sidebar-active-border: #10b981;
   --sidebar-active-text: #059669;
 

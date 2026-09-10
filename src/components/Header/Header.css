@@ -1,62 +1,122 @@
 .main-header {
   height: var(--header-height);
+  min-height: var(--header-height);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 20px;
+  padding: 0 16px;
+  background: var(--bg-app);
+  border-bottom: 1px solid var(--border-subtle);
   user-select: none;
-  background: transparent;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-hamburger-btn {
+  width: 34px;
+  height: 34px;
+  background: var(--bg-card);
+  border: var(--card-border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.header-hamburger-btn:hover {
+  background: var(--bg-card-hover);
+  color: var(--color-alive);
 }
 
 .header-title-group {
   display: flex;
   flex-direction: column;
+  gap: 1px;
 }
 
 .header-page-title {
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 800;
-  letter-spacing: 0.6px;
+  letter-spacing: 0.8px;
   color: var(--text-primary);
-  line-height: 1.2;
 }
 
 .header-page-subtitle {
-  font-size: 11px;
+  font-size: 10px;
   color: var(--text-muted);
 }
 
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
+}
+
+/* Nominal State */
+.header-status-badge.nominal {
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+/* Down State */
+.header-status-badge.down {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.3);
 }
 
 .header-status-badge {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 11px;
-  font-weight: 600;
-  color: #10b981;
-  letter-spacing: 0.5px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
 }
 
 .badge-pulse-dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
+}
+
+.badge-pulse-dot.dot-green {
   background: #10b981;
-  box-shadow: 0 0 10px rgba(16, 185, 129, 0.8);
+  box-shadow: 0 0 8px #10b981;
+}
+
+.badge-pulse-dot.dot-red {
+  background: #ef4444;
+  box-shadow: 0 0 8px #ef4444;
+}
+
+/* Live Pill */
+.header-live-pill.pill-live {
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+}
+
+/* Offline Pill */
+.header-live-pill.pill-offline {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.4);
 }
 
 .header-live-pill {
-  font-size: 10.5px;
-  font-weight: 700;
+  font-size: 10px;
+  font-weight: 800;
   letter-spacing: 0.8px;
-  color: #10b981;
-  background: rgba(16, 185, 129, 0.1);
-  border: 1px solid rgba(16, 185, 129, 0.4);
   padding: 4px 10px;
   border-radius: var(--radius-sm);
 }
@@ -64,9 +124,9 @@
 .header-icon-btn {
   width: 32px;
   height: 32px;
-  border-radius: var(--radius-sm);
   background: var(--bg-card);
   border: var(--card-border);
+  border-radius: var(--radius-sm);
   color: var(--text-secondary);
   position: relative;
 }
@@ -74,36 +134,41 @@
 .header-icon-btn:hover {
   background: var(--bg-card-hover);
   color: var(--text-primary);
-  border-color: var(--border-focus);
 }
 
-.notification-btn .notif-badge {
-  position: absolute;
-  top: -3px;
-  right: -3px;
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
-  background: #ef4444;
-  color: #ffffff;
-  font-size: 9px;
-  font-weight: 700;
+/* API Power Toggle Buttons */
+.header-power-btn {
   display: flex;
   align-items: center;
-  justify-content: center;
-  border: 2px solid var(--bg-app);
-}
-
-.header-user-avatar {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--bg-card-elevated);
-  border: 1px solid var(--border-color);
-  color: var(--text-primary);
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
   font-size: 11px;
   font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: var(--font-mono);
 }
+
+.header-power-btn.enabled {
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.header-power-btn.enabled:hover {
+  background: rgba(16, 185, 129, 0.2);
+  border-color: #10b981;
+}
+
+.header-power-btn.disabled {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+}
+
+.header-power-btn.disabled:hover {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: #ef4444;
+}
+

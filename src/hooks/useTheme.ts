@@ -3,10 +3,7 @@ import { useState, useEffect, useCallback } from 'react';
 type Theme = 'dark' | 'light';
 
 export function useTheme(): [Theme, () => void] {
-  const [theme, setTheme] = useState<Theme>(() => {
-    const stored = localStorage.getItem('sdbs-theme');
-    return (stored === 'light' ? 'light' : 'dark') as Theme;
-  });
+  const [theme, setTheme] = useState<Theme>('dark');
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);

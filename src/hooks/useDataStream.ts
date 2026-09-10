@@ -1,9 +1,9 @@
 /**
  * useDataStream Hook
  *
- * Subscribes to the data source, maintains rolling packet buffer,
- * tracks per-node state, expires old detections, and runs
- * triangulation on each update.
+ * Subscribes to data sources (mock simulation or real K210 API),
+ * maintains rolling packet buffer locally in localStorage for timeline replay,
+ * tracks per-node state, expires old detections, and runs triangulation.
  */
 
 import { useState, useEffect, useRef, useCallback } from 'react';
@@ -19,10 +19,35 @@ import type {
 import { dataSource } from '../data';
 import { estimateSurvivorPosition } from '../geometry';
 
-const DETECTION_EXPIRY_MS = 5000;      // 5 seconds
+const DETECTION_EXPIRY_MS = 5000;       // 5 seconds
 const MAX_LOG_ENTRIES = 100;
-const MAX_SIGNAL_HISTORY = 60;          // ~60 data points for 60s graph
-const BUFFER_DURATION_MS = 3 * 60_000; // 3 minutes of replay buffer
+const MAX_SIGNAL_HISTORY = 60;           // ~60 data points
+const BUFFER_DURATION_MS = 10 * 60_000; // 10 minutes replay buffer
+const STORAGE_KEY = 'sdbs_packet_buffer_v1';
+
+// Load stored buffer from localStorage
+function loadLocalBuffer(): DetectionPacket[] {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    const cutoff = Date.now() - BUFFER_DURATION_MS;
+    return Array.isArray(parsed) ? parsed.filter((p: DetectionPacket) => p.timestamp >= cutoff) : [];
+  } catch {
+    return [];
+  }
+}
+
+// Save buffer to localStorage
+function saveLocalBuffer(buffer: DetectionPacket[]) {
+  try {
+    const cutoff = Date.now() - BUFFER_DURATION_MS;
+    const clean = buffer.filter(p => p.timestamp >= cutoff).slice(-300); // keep last 300
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(clean));
+  } catch {
+    // quota exceeded or disabled
+  }
+}
 
 export function useDataStream() {
   const [state, setState] = useState<AppState>({
@@ -35,9 +60,8 @@ export function useDataStream() {
     selectedNodeId: null,
   });
 
-  // Replay buffer: all packets for the last 3 minutes
-  const packetBuffer = useRef<DetectionPacket[]>([]);
-  const replayIndex = useRef<number>(-1);
+  // Replay buffer: initialized from local storage
+  const packetBuffer = useRef<DetectionPacket[]>(loadLocalBuffer());
 
   // Process a single packet into state
   const processPacket = useCallback((packet: DetectionPacket) => {
@@ -128,7 +152,6 @@ export function useDataStream() {
       }
 
       // 4. Run triangulation
-      // Only use detections from non-dead nodes
       const validDetections = activeDetections.filter(d => {
         const node = nodes[d.nodeId];
         return node && node.state !== 'dead';
@@ -147,25 +170,22 @@ export function useDataStream() {
     });
   }, []);
 
-  // Subscribe to live data
+  // Push new packet to buffer and persist
+  const ingestPacket = useCallback((packet: DetectionPacket) => {
+    packetBuffer.current.push(packet);
+    saveLocalBuffer(packetBuffer.current);
+    processPacket(packet);
+  }, [processPacket]);
+
+  // Subscribe to live simulation data
   useEffect(() => {
     const unsub = dataSource.subscribe((packet) => {
-      // Add to replay buffer
-      packetBuffer.current.push(packet);
-      const cutoff = Date.now() - BUFFER_DURATION_MS;
-      packetBuffer.current = packetBuffer.current.filter(p => p.timestamp >= cutoff);
-
-      // Only process if in live mode
       setState(prev => {
         if (prev.playbackMode === 'live') {
-          // We'll process outside setState
-          return prev;
+          ingestPacket(packet);
         }
         return prev;
       });
-
-      // Process in live mode
-      processPacket(packet);
     });
 
     dataSource.start();
@@ -174,18 +194,19 @@ export function useDataStream() {
       unsub();
       dataSource.stop();
     };
-  }, [processPacket]);
+  }, [ingestPacket]);
 
   // Expire stale detections periodically
   useEffect(() => {
     const interval = setInterval(() => {
       const now = Date.now();
       setState(prev => {
+        if (prev.playbackMode !== 'live') return prev;
+
         const activeDetections = prev.activeDetections
           .filter(d => (now - d.timestamp) < DETECTION_EXPIRY_MS)
           .map(d => ({ ...d, age: (now - d.timestamp) / 1000 }));
 
-        // Also filter out detections from dead nodes
         const validDetections = activeDetections.filter(d => {
           const node = prev.nodes[d.nodeId];
           return node && node.state !== 'dead';
@@ -193,7 +214,6 @@ export function useDataStream() {
 
         const survivorEstimate = estimateSurvivorPosition(validDetections);
 
-        // Update log active status
         const detectionLog = prev.detectionLog.map(entry => ({
           ...entry,
           active: activeDetections.some(
@@ -221,18 +241,15 @@ export function useDataStream() {
   const getReplayBuffer = useCallback(() => packetBuffer.current, []);
 
   const replayToTime = useCallback((timestamp: number) => {
-    // Rebuild state from buffered packets up to the given timestamp
     const packets = packetBuffer.current.filter(p => p.timestamp <= timestamp);
-    const latest = packets.slice(-20); // Use last 20 packets for state
+    const latest = packets.slice(-20);
 
-    // Reset state then replay
     setState(prev => {
       const nodes: Record<string, NodeInfo> = {};
       const activeDetections: ActiveDetection[] = [];
       let lastPacketTime: number | null = null;
 
       for (const p of latest) {
-        // Build node info
         if (!nodes[p.nodeId]) {
           nodes[p.nodeId] = {
             nodeId: p.nodeId,
@@ -255,7 +272,6 @@ export function useDataStream() {
           const n = nodes[p.nodeId];
           n.state = p.state;
           n.battery = p.battery;
-          n.rssi = p.rssi;
           n.lastPacketTime = p.timestamp;
           n.lastBearing = p.bearing;
           n.lastConfidence = p.confidence;
@@ -265,9 +281,7 @@ export function useDataStream() {
           n.energy360 = p.energy360;
         }
 
-        // Recent detections within expiry window
         if (timestamp - p.timestamp < DETECTION_EXPIRY_MS) {
-          // Remove older from same node
           const idx = activeDetections.findIndex(d => d.nodeId === p.nodeId);
           if (idx >= 0) activeDetections.splice(idx, 1);
 
@@ -307,5 +321,6 @@ export function useDataStream() {
     setPlaybackMode,
     getReplayBuffer,
     replayToTime,
+    ingestPacket,
   };
 }

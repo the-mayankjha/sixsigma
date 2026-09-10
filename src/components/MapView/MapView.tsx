@@ -26,8 +26,8 @@ const BoundsFitter: React.FC<{ nodes: Record<string, NodeInfo> }> = ({ nodes }) 
       const avgLat = nodeValues.reduce((sum, n) => sum + n.position.lat, 0) / nodeValues.length;
       const avgLng = nodeValues.reduce((sum, n) => sum + n.position.lng, 0) / nodeValues.length;
 
-      const hasMoved = !lastCenter.current || 
-        Math.abs(lastCenter.current.lat - avgLat) > 0.001 || 
+      const hasMoved = !lastCenter.current ||
+        Math.abs(lastCenter.current.lat - avgLat) > 0.001 ||
         Math.abs(lastCenter.current.lng - avgLng) > 0.001;
 
       if (hasMoved) {
@@ -37,6 +37,30 @@ const BoundsFitter: React.FC<{ nodes: Record<string, NodeInfo> }> = ({ nodes }) 
       }
     }
   }, [map, nodes]);
+
+  return null;
+};
+
+/** Fixes grey bounds issue when map mounts or container changes size */
+const MapResizer: React.FC = () => {
+  const map = useMap();
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      map.invalidateSize();
+    }, 100);
+    const timer2 = setTimeout(() => {
+      map.invalidateSize();
+    }, 500);
+
+    const handleResize = () => map.invalidateSize();
+    window.addEventListener('resize', handleResize);
+
+    return () => {
+      clearTimeout(timer);
+      clearTimeout(timer2);
+      window.removeEventListener('resize', handleResize);
+    };
+  }, [map]);
 
   return null;
 };
@@ -142,6 +166,7 @@ export const MapView: React.FC<MapViewProps> = ({
           subdomains="abc"
           maxZoom={19}
         />
+        <MapResizer />
         <BoundsFitter nodes={nodes} />
         <MapControls nodes={nodes} />
         {Object.values(nodes).map(node => (

@@ -86,15 +86,15 @@
 /* ─── HUD Pill below node ──────────────────────────────── */
 .node-hud-pill {
   margin-top: 4px;
-  background: rgba(11, 14, 23, 0.92);
+  background: var(--hud-overlay-bg);
   backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--hud-overlay-border);
   border-radius: var(--radius-xs);
   padding: 3px 6px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--hud-overlay-shadow);
   pointer-events: none;
   line-height: 1.1;
   white-space: nowrap;
@@ -117,66 +117,4 @@
 .node-hud-wrapper.is-selected .node-hud-pill {
   border-color: #10b981;
   box-shadow: 0 0 12px rgba(16, 185, 129, 0.4);
-}
-
-/* ─── Tactical Popup ───────────────────────────────────── */
-.node-popup-card {
-  padding: 12px;
-  min-width: 180px;
-}
-
-.popup-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--border-color);
-  padding-bottom: 8px;
-  margin-bottom: 10px;
-}
-
-.popup-title {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.popup-badge {
-  font-size: 9px;
-  font-weight: 700;
-  padding: 2px 6px;
-  border-radius: var(--radius-xs);
-}
-
-.popup-badge.node-alive {
-  color: #10b981;
-  background: rgba(16, 185, 129, 0.15);
-}
-
-.popup-badge.node-quiet {
-  color: #f59e0b;
-  background: rgba(245, 158, 11, 0.15);
-}
-
-.popup-badge.node-dead {
-  color: #ef4444;
-  background: rgba(239, 68, 68, 0.15);
-}
-
-.popup-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.popup-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 10.5px;
-  color: var(--text-secondary);
-}
-
-.popup-row strong {
-  color: var(--text-primary);
-  font-weight: 600;
 }

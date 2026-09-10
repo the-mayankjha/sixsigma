@@ -1,6 +1,18 @@
+/* ─── Sidebar Overlay ──────────────────────────────────── */
+.sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 1250;
+}
+
+/* ─── Sidebar Panel ────────────────────────────────────── */
 .app-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
   width: var(--sidebar-width);
-  min-width: var(--sidebar-width);
   height: 100vh;
   background-color: var(--bg-sidebar);
   border-right: 1px solid var(--border-color);
@@ -9,35 +21,49 @@
   justify-content: space-between;
   padding: 16px 12px;
   user-select: none;
-  z-index: 1100;
+  z-index: 1300;
   overflow-y: auto;
+  transform: translateX(-100%);
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 8px 0 24px rgba(0, 0, 0, 0.5);
+}
+
+.app-sidebar.open {
+  transform: translateX(0);
+}
+
+.app-sidebar.closed {
+  transform: translateX(-100%);
 }
 
 /* ─── Brand Logo ───────────────────────────────────────── */
 .sidebar-brand {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 6px 8px 20px 8px;
+  gap: 10px;
+  padding: 6px 4px 18px 4px;
+  position: relative;
 }
 
 .brand-logo {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   background: rgba(239, 68, 68, 0.08);
   border-radius: var(--radius-sm);
+  flex-shrink: 0;
 }
 
 .brand-text {
   display: flex;
   flex-direction: column;
+  flex: 1;
 }
 
 .brand-title {
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 1px;
   color: var(--text-primary);
@@ -45,9 +71,22 @@
 }
 
 .brand-subtitle {
-  font-size: 9px;
+  font-size: 8.5px;
   color: var(--text-muted);
   letter-spacing: 0.6px;
+}
+
+.sidebar-close-btn {
+  width: 26px;
+  height: 26px;
+  color: var(--text-muted);
+  border-radius: var(--radius-xs);
+  flex-shrink: 0;
+}
+
+.sidebar-close-btn:hover {
+  color: var(--text-primary);
+  background: var(--bg-card-hover);
 }
 
 /* ─── Navigation ───────────────────────────────────────── */
@@ -102,16 +141,6 @@
   opacity: 0.6;
 }
 
-.nav-badge {
-  font-size: 10px;
-  font-weight: 700;
-  padding: 1px 6px;
-  border-radius: 10px;
-  background: #f97316;
-  color: #ffffff;
-  font-family: var(--font-mono);
-}
-
 /* ─── Sidebar Footer Cards ─────────────────────────────── */
 .sidebar-footer {
   display: flex;
@@ -135,7 +164,7 @@
   margin-bottom: 4px;
 }
 
-.status-dot {
+.status-dot.dot-alive {
   width: 6px;
   height: 6px;
   border-radius: 50%;
@@ -143,11 +172,26 @@
   box-shadow: 0 0 8px #10b981;
 }
 
-.status-title {
+.status-dot.dot-down {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 0 8px #ef4444;
+}
+
+.status-title.title-alive {
   font-size: 9.5px;
   font-weight: 700;
   letter-spacing: 0.8px;
   color: #10b981;
+}
+
+.status-title.title-down {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: #ef4444;
 }
 
 .status-sub {

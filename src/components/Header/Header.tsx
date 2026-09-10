@@ -4,28 +4,80 @@ import './Header.css';
 interface HeaderProps {
   theme: 'dark' | 'light';
   onToggleTheme: () => void;
+  onToggleSidebar?: () => void;
+  isConnected: boolean;
+  currentTab: 'live' | 'nodes' | 'analytics';
+  isApiEnabled?: boolean;
+  onToggleApi?: () => void;
+  isCsiEnabled?: boolean;
+  onToggleCsi?: () => void;
 }
 
-export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
+export const Header: React.FC<HeaderProps> = ({
+  theme,
+  onToggleTheme,
+  onToggleSidebar,
+  isConnected,
+  currentTab,
+  isApiEnabled = true,
+  onToggleApi,
+  isCsiEnabled = true,
+  onToggleCsi,
+}) => {
+  const titles = {
+    live: {
+      title: 'LIVE OVERVIEW',
+      subtitle: 'Real-time survivor detection and localization',
+    },
+    nodes: {
+      title: 'FIELD NODE MANAGEMENT',
+      subtitle: 'Network topology & acoustic sensor node diagnostics',
+    },
+    analytics: {
+      title: 'ACOUSTIC ANALYTICS & LOGS',
+      subtitle: 'Historical signal classification and sensor metrics',
+    },
+  };
+
+  const { title, subtitle } = titles[currentTab] || titles.live;
+
   return (
     <header className="main-header">
-      <div className="header-title-group">
-        <h1 className="header-page-title">LIVE OVERVIEW</h1>
-        <p className="header-page-subtitle">Real-time survivor detection and localization</p>
+      <div className="header-left">
+        {onToggleSidebar && (
+          <button
+            className="header-hamburger-btn"
+            onClick={onToggleSidebar}
+            title="Toggle sidebar menu"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        )}
+
+        <div className="header-title-group">
+          <h1 className="header-page-title">{title}</h1>
+          <p className="header-page-subtitle">{subtitle}</p>
+        </div>
       </div>
 
       <div className="header-actions">
-        <div className="header-status-badge mono">
-          <span className="badge-pulse-dot"></span>
-          <span>SYSTEM NOMINAL</span>
+        {/* Dynamic System / Server Status Badge */}
+        <div className={`header-status-badge mono ${isConnected ? 'nominal' : 'down'}`}>
+          <span className={`badge-pulse-dot ${isConnected ? 'dot-green' : 'dot-red'}`}></span>
+          <span>{isConnected ? 'SYSTEM NOMINAL' : 'SERVER DOWN'}</span>
         </div>
 
-        <div className="header-live-pill mono">
-          LIVE
+        {/* Dynamic Live / Offline Pill */}
+        <div className={`header-live-pill mono ${isConnected ? 'pill-live' : 'pill-offline'}`}>
+          {isConnected ? 'LIVE' : 'OFFLINE'}
         </div>
 
-        <button 
-          className="header-icon-btn" 
+        <button
+          className="header-icon-btn"
           onClick={onToggleTheme}
           title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`}
         >
@@ -47,18 +99,6 @@ export const Header: React.FC<HeaderProps> = ({ theme, onToggleTheme }) => {
             </svg>
           )}
         </button>
-
-        <button className="header-icon-btn notification-btn" title="Alerts">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-          </svg>
-          <span className="notif-badge">3</span>
-        </button>
-
-        <div className="header-user-avatar mono">
-          AD
-        </div>
       </div>
     </header>
   );

@@ -61,9 +61,108 @@
   border: 1px solid rgba(239, 68, 68, 0.4);
 }
 
+.np-power-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.np-power-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  height: 25px;
+  border-radius: var(--radius-xs);
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.np-power-pill.enabled {
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.np-power-pill.enabled:hover {
+  background: rgba(16, 185, 129, 0.2);
+  border-color: #10b981;
+}
+
+.np-power-pill.disabled {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+}
+
+.np-power-pill.disabled:hover {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: #ef4444;
+}
+
+.np-power-dot, .toggle-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.np-power-dot.dot-green, .toggle-dot.dot-green {
+  background: #10b981;
+  box-shadow: 0 0 6px #10b981;
+}
+
+.np-power-dot.dot-red, .toggle-dot.dot-red {
+  background: #ef4444;
+  box-shadow: 0 0 6px #ef4444;
+}
+
+.csi-card-header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.np-card-toggle {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  height: 22px;
+  border-radius: var(--radius-xs);
+  font-size: 9.5px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.np-card-toggle.enabled {
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.np-card-toggle.enabled:hover {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: #10b981;
+}
+
+.np-card-toggle.disabled {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.np-card-toggle.disabled:hover {
+  background: rgba(239, 68, 68, 0.18);
+  border-color: #ef4444;
+}
+
 .np-close-btn {
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   color: var(--text-muted);
   border-radius: var(--radius-xs);
 }
@@ -127,13 +226,177 @@
   padding: 12px 14px;
 }
 
+.np-polar-card {
+  padding: 12px 10px;
+}
+
+.np-card-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  padding: 0 4px;
+}
+
 .np-card-label {
   display: block;
   font-size: 9.5px;
   font-weight: 700;
   color: var(--text-muted);
   letter-spacing: 0.8px;
-  margin-bottom: 8px;
+}
+
+.np-maximize-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-xs);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.np-maximize-btn:hover {
+  color: #10b981;
+  background: var(--bg-card-hover);
+}
+
+/* ─── CSI Cards ────────────────────────────────────────── */
+.csi-mini-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.csi-mini-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 9px;
+  color: var(--text-muted);
+}
+
+.csi-mini-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.csi-mini-time {
+  font-size: 8.5px;
+  color: var(--text-dim);
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 4px;
+  margin-top: 2px;
+}
+
+.csi-status-pill {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-xs);
+}
+
+.csi-status-pill.yes {
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.csi-status-pill.no {
+  color: #64a0e6;
+  background: rgba(100, 160, 230, 0.12);
+}
+
+.csi-mini-conf {
+  font-size: 10.5px;
+  color: var(--text-secondary);
+}
+
+.csi-presence-signal-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.csi-signal-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.csi-conf-pct {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* ─── Acoustic Survivor Detection Table Card ─────────────── */
+.acoustic-details-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.adc-header {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.adc-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.adc-subtitle {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.adc-table {
+  display: flex;
+  flex-direction: column;
+}
+
+.adc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 11.5px;
+}
+
+.adc-row:last-child {
+  border-bottom: none;
+}
+
+.adc-label {
+  color: var(--text-secondary);
+}
+
+.adc-val {
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.adc-val.link-live {
+  color: #10b981;
+}
+
+.adc-val.link-down {
+  color: #ef4444;
+}
+
+.adc-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
 }
 
 /* ─── Bearing Card ─────────────────────────────────────── */
@@ -188,12 +451,16 @@
 .icon-val {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
 }
 
-.gps-good { color: #10b981 !important; }
-.gps-fair { color: #f59e0b !important; }
-.gps-poor { color: #ef4444 !important; }
+.icon-val svg {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.text-green { color: #10b981; font-weight: 600; }
+.text-red { color: #ef4444; font-weight: 600; }
 
 /* ─── Footer Simulation Mode ───────────────────────────── */
 .np-footer {
@@ -257,6 +524,3 @@
 .sim-popover-item:hover {
   background: var(--bg-card-hover);
 }
-
-.text-green { color: #10b981; font-weight: 600; }
-.text-red { color: #ef4444; font-weight: 600; }

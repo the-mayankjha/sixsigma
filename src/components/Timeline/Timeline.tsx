@@ -16,17 +16,37 @@ export const Timeline: React.FC<TimelineProps> = ({
   onScrub,
 }) => {
   const [isPlaying, setIsPlaying] = useState(false);
-  const [currentScrub, setCurrentScrub] = useState<number>(0);
+  const [currentScrub, setCurrentScrub] = useState<number>(Date.now());
 
   const startTime = buffer.length > 0 ? buffer[0].timestamp : Date.now() - 60 * 1000;
   const endTime = buffer.length > 0 ? buffer[buffer.length - 1].timestamp : Date.now();
-  
+
   useEffect(() => {
     if (playbackMode === 'live') {
       setCurrentScrub(endTime);
       setIsPlaying(false);
     }
   }, [playbackMode, endTime]);
+
+  // Handle Play/Pause timeline animation playback
+  useEffect(() => {
+    if (!isPlaying) return;
+
+    const timer = setInterval(() => {
+      setCurrentScrub(prev => {
+        const next = prev + 1000;
+        if (next >= endTime) {
+          setIsPlaying(false);
+          onSetMode('live');
+          return endTime;
+        }
+        onScrub(next);
+        return next;
+      });
+    }, 250);
+
+    return () => clearInterval(timer);
+  }, [isPlaying, endTime, onScrub, onSetMode]);
 
   const handleScrubChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const val = Number(e.target.value);
@@ -36,9 +56,15 @@ export const Timeline: React.FC<TimelineProps> = ({
   };
 
   const togglePlay = () => {
-    setIsPlaying(!isPlaying);
     if (!isPlaying) {
+      if (currentScrub >= endTime - 1000) {
+        setCurrentScrub(startTime);
+        onScrub(startTime);
+      }
+      setIsPlaying(true);
       onSetMode('replay');
+    } else {
+      setIsPlaying(false);
     }
   };
 
@@ -57,8 +83,8 @@ export const Timeline: React.FC<TimelineProps> = ({
       </div>
 
       <div className="tl-controls-row">
-        <button 
-          className={`tl-play-square ${isPlaying ? 'playing' : ''}`} 
+        <button
+          className={`tl-play-square ${isPlaying ? 'playing' : ''}`}
           onClick={togglePlay}
           title={isPlaying ? 'Pause' : 'Play'}
         >
@@ -77,7 +103,7 @@ export const Timeline: React.FC<TimelineProps> = ({
         <span className="tl-time-bound mono">{formatClock(startTime)}</span>
 
         <div className="tl-slider-track-wrap">
-          <input 
+          <input
             type="range"
             min={startTime}
             max={endTime}
@@ -92,9 +118,12 @@ export const Timeline: React.FC<TimelineProps> = ({
 
         <span className="tl-time-bound mono">{formatClock(endTime)}</span>
 
-        <button 
+        <button
           className={`tl-live-pill mono ${playbackMode === 'live' ? 'is-live' : 'is-replay'}`}
-          onClick={() => onSetMode('live')}
+          onClick={() => {
+            setIsPlaying(false);
+            onSetMode('live');
+          }}
           title="Return to real-time stream"
         >
           LIVE

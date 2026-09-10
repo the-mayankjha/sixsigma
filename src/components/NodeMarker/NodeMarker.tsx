@@ -1,5 +1,5 @@
 import React from 'react';
-import { Marker, Popup } from 'react-leaflet';
+import { Marker } from 'react-leaflet';
 import L from 'leaflet';
 import { NodeInfo } from '../../types/packets';
 import './NodeMarker.css';
@@ -34,7 +34,6 @@ export const NodeMarker: React.FC<NodeMarkerProps> = ({ node, isSelected, onSele
     `,
     iconSize: [80, 60],
     iconAnchor: [40, 16],
-    popupAnchor: [0, -24],
   });
 
   return (
@@ -44,37 +43,6 @@ export const NodeMarker: React.FC<NodeMarkerProps> = ({ node, isSelected, onSele
       eventHandlers={{
         click: () => onSelect(node.nodeId)
       }}
-    >
-      <Popup className="tactical-popup">
-        <div className="node-popup-card">
-          <div className="popup-header">
-            <span className="popup-title mono">{node.nodeId}</span>
-            <span className={`popup-badge mono ${stateClass}`}>{node.state.toUpperCase()}</span>
-          </div>
-          <div className="popup-grid mono">
-            <div className="popup-row">
-              <span>BATTERY</span>
-              <strong>{node.battery.toFixed(0)}%</strong>
-            </div>
-            <div className="popup-row">
-              <span>RADIO / RSSI</span>
-              <strong>{node.rssi} dBm</strong>
-            </div>
-            <div className="popup-row">
-              <span>GPS QUALITY</span>
-              <strong>{node.gpsQuality.toUpperCase()}</strong>
-            </div>
-            <div className="popup-row">
-              <span>BEARING</span>
-              <strong>{node.lastBearing !== null ? `${Math.round(node.lastBearing)}°` : '--'}</strong>
-            </div>
-            <div className="popup-row">
-              <span>VOICE CONF</span>
-              <strong>{voicePercent}%</strong>
-            </div>
-          </div>
-        </div>
-      </Popup>
-    </Marker>
+    />
   );
 };
